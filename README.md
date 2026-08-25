@@ -3174,7 +3174,7 @@ function updateDashboardCards() {
 
           if (now > effectiveOutTime) {
             isClosedBooking = true;
-            if (now > effectiveOutTime + (3 * 24 * 60 * 60 * 1000)) {
+            if (now > effectiveOutTime + (730 * 24 * 60 * 60 * 1000)) {
                isPast730Days = true;
             }
           } else if (now >= checkInTime && now <= effectiveOutTime) {
