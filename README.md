@@ -1027,8 +1027,11 @@
                 <label class="block font-semibold text-slate-600 mb-0.5">Cab Fare (₹)</label>
                 <input type="number" id="cust-cab-total" readonly="" class="w-full bg-slate-200/60 font-bold text-slate-700 border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" />
              </div>
+          <div>
+                <label class="block font-semibold text-slate-600 mb-0.5">Extra Food/Drink (₹)</label>
+                <input type="number" id="cust-food-total" readonly="" class="w-full bg-slate-200/60 font-bold text-amber-700 border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" value="0" />
+             </div>
           </div>
-          
           <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
             <div>
               <label class="block font-semibold text-slate-600 mb-0.5">Days</label>
@@ -3708,6 +3711,10 @@ function updateDashboardCards() {
       
       const cabTotalInput = document.getElementById('cust-cab-total');
       if (cabTotalInput) cabTotalInput.value = cabFare;
+
+         const foodTotalInput = document.getElementById('cust-food-total');
+if (foodTotalInput) foodTotalInput.value = foodTotalCharge;
+  
     }
 
     function handleSaveBooking(e) {
