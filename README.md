@@ -871,46 +871,45 @@
             </div>
           </div>
         </div>
+<!-- Room & Stay Schedule Box -->
+<div id="sec-room-dates" class="bg-slate-50 p-3 rounded-2xl border border-slate-200/60 space-y-2.5 transition-all">
+  <h4 class="text-[9px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+    <i class="fa-solid fa-bed text-blue-600"></i> Room Selection &amp; Stay Dates
+  </h4>
+  
+  <div class="space-y-2">
+    <!-- First Row: Room No, Agent Info, Main Guest Count, Extra Guest Count -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <div>
+        <label class="block font-semibold text-slate-600 mb-0.5">Room No(s)</label>
+        <div class="relative" id="room-dropdown-container">
+          <button type="button" onclick="toggleRoomDropdown()" id="room-dropdown-btn" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 focus:outline-none focus:border-blue-500 font-bold text-blue-600 text-left flex justify-between items-center" style="height: 34px;">
+            <span id="room-dropdown-text" class="truncate pr-2">Select Rooms...</span>
+            <i class="fa-solid fa-chevron-down text-slate-400"></i>
+          </button>
+          <div id="room-checkboxes" class="hidden absolute z-50 w-full mt-1 bg-white border border-slate-200 rounded-xl shadow-xl max-h-48 overflow-y-auto p-2 space-y-1">
+            <!-- Generated Checkboxes Go Here -->
+          </div>
+        </div>
+      </div>
 
-        <!-- Room & Stay Schedule Box -->
-        <div id="sec-room-dates" class="bg-slate-50 p-3 rounded-2xl border border-slate-200/60 space-y-2.5 transition-all">
-          <h4 class="text-[9px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-            <i class="fa-solid fa-bed text-blue-600"></i> Room Selection &amp; Stay Dates
-          </h4>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div>
-              <label class="block font-semibold text-slate-600 mb-0.5">Room No(s)</label>
-              <div class="relative" id="room-dropdown-container">
-                <button type="button" onclick="toggleRoomDropdown()" id="room-dropdown-btn" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 focus:outline-none focus:border-blue-500 font-bold text-blue-600 text-left flex justify-between items-center" style="height: 34px;">
-                  <span id="room-dropdown-text" class="truncate pr-2">Select Rooms...</span>
-                  <i class="fa-solid fa-chevron-down text-slate-400"></i>
-                </button>
-                <div id="room-checkboxes" class="hidden absolute z-50 w-full mt-1 bg-white border border-slate-200 rounded-xl shadow-xl max-h-48 overflow-y-auto p-2 space-y-1">
-                  <!-- Generated Checkboxes Go Here -->
-                </div>
-              </div>
-            </div>
-            
-            <div class="flex flex-col gap-2">
-              <div>
-                <label class="block font-semibold text-slate-600 mb-0.5">Agent Info</label>
-                <select id="cust-agent" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-blue-500 font-bold text-slate-700"></select>
-              </div>
+      <div>
+        <label class="block font-semibold text-slate-600 mb-0.5">Agent Info</label>
+        <select id="cust-agent" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-blue-500 font-bold text-slate-700" style="height: 34px;"></select>
+      </div>
 
-              <div>
-                <label class="block font-semibold text-slate-600 mb-0.5">Total Capacity</label>
-                <input type="number" id="cust-capacity" min="1" value="1" oninput="calculateModalBilling()" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-blue-500 font-bold text-slate-700" />
-              </div>
-            </div>
+      <div>
+        <label class="block font-semibold text-slate-600 mb-0.5">Main Guest Joined</label>
+        <input type="number" id="cust-capacity" min="1" value="1" oninput="calculateModalBilling()" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-blue-500 font-bold text-slate-700" style="height: 34px;" />
+      </div>
 
-            <!-- EXTRA PERSON(S) COUNT FIELD -->
-            <div>
-              <label class="block font-semibold text-amber-700 mb-0.5 flex items-center gap-1">
-                <i class="fa-solid fa-user-plus text-amber-600"></i> Add Extra Person(s)
-              </label>
-              <input type="number" id="cust-extra-persons" min="0" value="0" placeholder="0" oninput="calculateModalBilling()" class="w-full bg-amber-50 border border-amber-300 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-amber-500 font-bold text-amber-900" />
-            </div>
-
+      <div>
+        <label class="block font-semibold text-amber-700 mb-0.5 flex items-center gap-1">
+          <i class="fa-solid fa-user-plus text-amber-600"></i> Add Extra Guest(s)
+        </label>
+        <input type="number" id="cust-extra-persons" min="0" value="0" placeholder="0" oninput="calculateModalBilling()" class="w-full bg-amber-50 border border-amber-300 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-amber-500 font-bold text-amber-900" style="height: 34px;" />
+      </div>
+    </div>
             <!-- ADDITIONAL PERSON CUSTOM CHECK-IN & CHECK-OUT WINDOW -->
             <div id="sec-extra-person-time-wrapper" class="sm:col-span-4 hidden bg-amber-50/70 p-2.5 rounded-2xl border border-amber-200/80 space-y-2">
               <label class="block font-bold text-amber-900 mb-1 flex items-center gap-1">
@@ -918,14 +917,14 @@
               </label>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
-                  <label class="block font-semibold text-amber-800 text-[10px] mb-0.5">Extra Person Check-In</label>
+                  <label class="block font-semibold text-amber-800 text-[10px] mb-0.5">Extra Guest Check-In</label>
                   <div class="flex gap-1">
                     <input type="date" id="cust-extra-person-date" onchange="handleExtraPersonDatesChange()" class="w-2/3 bg-white border border-amber-200 rounded-xl px-2 py-1.5 focus:outline-none focus:border-amber-500 font-semibold text-amber-900" />
                     <input type="time" id="cust-extra-person-time" onchange="handleExtraPersonDatesChange()" class="w-1/3 bg-white border border-amber-200 rounded-xl px-1.5 py-1.5 focus:outline-none focus:border-amber-500 font-semibold text-amber-900" />
                   </div>
                 </div>
                 <div>
-                  <label class="block font-semibold text-amber-800 text-[10px] mb-0.5">Extra Person Check-Out</label>
+                  <label class="block font-semibold text-amber-800 text-[10px] mb-0.5">Extra Guest Check-Out</label>
                   <div class="flex gap-1">
                     <input type="date" id="cust-extra-person-out-date" onchange="handleExtraPersonDatesChange()" class="w-2/3 bg-white border border-amber-200 rounded-xl px-2 py-1.5 focus:outline-none focus:border-amber-500 font-semibold text-amber-900" />
                     <input type="time" id="cust-extra-person-out-time" onchange="handleExtraPersonDatesChange()" class="w-1/3 bg-white border border-amber-200 rounded-xl px-1.5 py-1.5 focus:outline-none focus:border-amber-500 font-semibold text-amber-900" />
@@ -1013,52 +1012,75 @@
         </div>
 
         <!-- Billing Calculation Box -->
-        <div id="sec-billing-summary" class="bg-blue-50/40 p-3 rounded-2xl border border-blue-100 space-y-2.5 transition-all">
-          <h4 class="text-[9px] font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1.5">
-            <i class="fa-solid fa-calculator text-blue-600"></i> Billing Summary
-          </h4>
-          
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2 pb-2 border-b border-blue-200">
-             <div>
-                <label class="block font-semibold text-slate-600 mb-0.5">Extra Person (₹)</label>
-                <input type="number" id="cust-extra-total" readonly="" class="w-full bg-slate-200/60 font-bold text-slate-700 border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" />
-             </div>
-             <div>
-                <label class="block font-semibold text-slate-600 mb-0.5">Cab Fare (₹)</label>
-                <input type="number" id="cust-cab-total" readonly="" class="w-full bg-slate-200/60 font-bold text-slate-700 border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" />
-             </div>
-          <div>
-                <label class="block font-semibold text-slate-600 mb-0.5">Extra Food/Drink (₹)</label>
-                <input type="number" id="cust-food-total" readonly="" class="w-full bg-slate-200/60 font-bold text-amber-700 border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" value="0" />
-             </div>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2">
-            <div>
-              <label class="block font-semibold text-slate-600 mb-0.5">Days</label>
-              <input type="number" id="cust-days" readonly="" class="w-full bg-slate-200/60 font-bold text-slate-700 border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" />
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-600 mb-0.5">Price/Day (₹)</label>
-              <input type="number" id="cust-price" value="1200" oninput="calculateModalBilling()" class="w-full bg-white font-bold text-slate-700 border border-slate-200 rounded-xl px-2 py-1.5 focus:outline-none focus:border-blue-500" />
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-600 mb-0.5">Total (₹)</label>
-              <input type="number" id="cust-total" readonly="" class="w-full bg-slate-200/60 text-blue-700 font-bold border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" />
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-600 mb-0.5">Advance (₹)</label>
-              <input type="number" id="cust-advance" value="0" oninput="calculateModalBilling()" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-blue-500 font-semibold text-emerald-600" />
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-600 mb-0.5">Due (₹)</label>
-              <input type="number" id="cust-due" readonly="" class="w-full bg-slate-200/60 text-rose-700 font-bold border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" />
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-600 mb-0.5 text-[10px] text-emerald-700">Clear Bill (₹)</label>
-              <input type="number" id="cust-clear-bill" value="0" placeholder="0" oninput="handleClearBillPayment(this.value)" class="w-full bg-emerald-50 border border-emerald-300 font-bold text-emerald-800 rounded-xl px-2 py-1.5 focus:outline-none focus:border-emerald-500" title="Put payment amount to clear due bill" />
-            </div>
-          </div>
-        </div>
+<div id="sec-billing-summary" class="bg-blue-50/40 p-3 rounded-2xl border border-blue-100 space-y-2.5 transition-all">
+  <h4 class="text-[9px] font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1.5">
+    <i class="fa-solid fa-calculator text-blue-600"></i> Billing Summary
+  </h4>
+  
+  <div class="space-y-2">
+    <!-- First row: Extra guest price/day, Extra guest stay days, Extra guest Total price, Total cab fare -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <div>
+        <label class="block font-semibold text-amber-700 mb-0.5 flex items-center gap-1">
+          <i class="fa-solid fa-indian-rupee-sign text-amber-600"></i> Extra Guest Price/Day (₹)
+        </label>
+        <input type="number" id="cust-extra-rate" min="0" value="0" placeholder="0" oninput="calculateModalBilling()" class="w-full bg-amber-50 border border-amber-300 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-amber-500 font-bold text-amber-900" />
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-600 mb-0.5">Extra Guest Stay Days</label>
+        <input type="number" id="cust-extra-days" readonly class="w-full bg-slate-200/60 font-bold text-slate-700 border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" value="0" />
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-600 mb-0.5">Extra Guest Total Price (₹)</label>
+        <input type="number" id="cust-extra-total" readonly class="w-full bg-slate-200/60 font-bold text-slate-700 border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" value="0" />
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-600 mb-0.5">Total Cab Fare (₹)</label>
+        <input type="number" id="cust-cab-total" readonly class="w-full bg-slate-200/60 font-bold text-slate-700 border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" value="0" />
+      </div>
+    </div>
+
+    <!-- Second row: Main guest price/Day, Main guest Stay Days, Main guest Total price, Total extra food & drinks -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <div>
+        <label class="block font-semibold text-slate-600 mb-0.5">Main Guest Price/Day (₹)</label>
+        <input type="number" id="cust-price" value="1200" oninput="calculateModalBilling()" class="w-full bg-white font-bold text-slate-700 border border-slate-200 rounded-xl px-2 py-1.5 focus:outline-none focus:border-blue-500" />
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-600 mb-0.5">Main Guest Stay Days</label>
+        <input type="number" id="cust-days" readonly class="w-full bg-slate-200/60 font-bold text-slate-700 border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" value="0" />
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-600 mb-0.5">Main Guest Total Price (₹)</label>
+        <input type="number" id="cust-main-total" readonly class="w-full bg-slate-200/60 font-bold text-slate-700 border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" value="0" />
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-600 mb-0.5">Total Extra Food &amp; Drinks (₹)</label>
+        <input type="number" id="cust-food-total" readonly class="w-full bg-slate-200/60 font-bold text-amber-700 border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" value="0" />
+      </div>
+    </div>
+
+    <!-- Third row: Grand Total, Advanced, Due, Clear Bill -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <div>
+        <label class="block font-semibold text-slate-600 mb-0.5">Grand Total (₹)</label>
+        <input type="number" id="cust-total" readonly class="w-full bg-slate-200/60 text-blue-700 font-bold border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" value="0" />
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-600 mb-0.5">Advanced (₹)</label>
+        <input type="number" id="cust-advance" value="0" oninput="calculateModalBilling()" class="w-full bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-blue-500 font-semibold text-emerald-600" />
+      </div>
+      <div>
+        <label class="block font-semibold text-slate-600 mb-0.5">Due (₹)</label>
+        <input type="number" id="cust-due" readonly class="w-full bg-slate-200/60 text-rose-700 font-bold border border-slate-200 rounded-xl px-2 py-1.5 cursor-not-allowed" value="0" />
+      </div>
+      <div>
+        <label class="block font-semibold text-emerald-700 mb-0.5">Clear Bill (₹)</label>
+        <input type="number" id="cust-clear-bill" value="0" placeholder="0" oninput="handleClearBillPayment(this.value)" class="w-full bg-emerald-50 border border-emerald-300 font-bold text-emerald-800 rounded-xl px-2 py-1.5 focus:outline-none focus:border-emerald-500" title="Put payment amount to clear due bill" />
+      </div>
+    </div>
+  </div>
+</div>
 
         <div class="flex justify-end space-x-2 pt-1">
           <button type="button" onclick="closeBookingModal()" class="px-4 py-1.5 bg-slate-100 text-slate-700 rounded-xl font-semibold transition hover:bg-slate-200">Cancel</button>
@@ -1082,17 +1104,18 @@
 
       <div class="flex justify-between items-start border-b border-slate-200 pb-3">
         <div>
-          <h2 class="text-base sm:text-lg font-black text-blue-600 uppercase tracking-wide">Sanoum Pema Homestay-by Anaristays</h2>
+          <h2 class="text-base sm:text-lg font-black text-blue-600 uppercase tracking-wide">Anaristays</h2>
+          <p class="text-base sm:text-sm font-medium text-blue-600 tracking-normal">Sanoum Pema Homestay</p>
           <p class="text-[10px] text-slate-500 mt-0.5">Sittong, Village in West Bengal</p>
           <p class="text-[10px] text-slate-500">Phone: +91 9804396541 | Email: demo@gmail.com</p>
         </div>
         <div class="text-right">
           <div id="e-invoice-section">
             <span id="inv-badge" class="inline-block bg-blue-50 text-blue-700 text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase mb-1 border border-blue-100">e-Invoice</span>
-            <p id="inv-id-container" class="text-[10px] text-slate-500">Invoice ID: <strong id="inv-id" class="text-slate-800 font-mono">INV-2026-0000001</strong></p>
+            <p id="inv-id-container" class="text-[10px] text-slate-500">Invoice ID: <strong id="inv-id" class="text-blue-800 font-mono">INV-2026-0000001</strong></p>
           </div>
           <p class="text-[10px] text-slate-500">Booking ID: <strong id="inv-booking-id" class="text-blue-600 font-mono">BKG-2026-0000001</strong></p>
-          <p class="text-[10px] text-slate-500">Issued On: <strong id="inv-date" class="text-slate-800"></strong></p>
+          <p class="text-[10px] text-slate-500">Issued On: <strong id="inv-date" class="text-blue-800"></strong></p>
         </div>
       </div>
 
@@ -1366,7 +1389,7 @@ function checkBirthdayTrigger() {
       }
     }
 
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbzvFdRB-rD_eZW-yl2gitJ3BZK0RjrPl1xmc79Q6ISE01k9lZNgp3itWRnuAviK1de74Q/exec"; 
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbzvFdRB-rD_eZW-yl2gitJ3BZK0RjrPl1xmc79Q6ISE01k9lZNgp3itWRnuAviK1de74Q/exec";
     
     const ONE_HOUR_MS = 1 * 60 * 60 * 1000;
     let activeModalBooking = null;
@@ -1901,41 +1924,46 @@ function checkBirthdayTrigger() {
         const foodList = parseJSONField(b.foodOrders);
         const cabList = parseJSONField(b.cabTrips);
         
-        return {
+          return {
           "Booking ID (System)": b.id || "",
           "Booking ID": b.bookingCode || "",
           "Invoice ID": b.invoiceNo || "",
           "Booking Status": bStatus,
           "Guest Name": b.name || "",
-          "Contact No": b.contactNo || "",
-          "Country Code": b.countryCode || "",
-          "ID Number": b.idNo || "",
-          "Attached ID File Name": b.idProofFileName || "",
           "Address": b.address || "",
           "City": b.city || "",
           "State": b.state || "",
           "Country": b.country || "",
           "Pin/Zip Code": b.zipCode || "",
+          "ID Number": b.idNo || "",
+          "Country Code": b.countryCode || "",
+          "Contact No": b.contactNo || "",
+          "Attached ID File Name": b.idProofFileName || "",
           "Room No(s)": getBookingRooms(b).join(" | "),
-          "Capacity": b.capacity || 1,
-          "Extra Persons": b.extraPersons || 0,
-          "Extra Person Joined": format24hDate(b.extraPersonJoined),
-          "Extra Person Check-Out": format24hDate(b.extraPersonOut),
-          "Extra Person Days": b.extraPersonDays || 0,
           "Agent Info": b.agentInfo || "",
+          "Main Guest Joined": b.capacity || 1,
+          "Add Extra Guest": b.extraPersons || 0,
+          "Extra Guest Check-In": format24hDate(b.extraPersonJoined),
+          "Extra Guest Check-Out": format24hDate(b.extraPersonOut),
           "Check-In": format24hDate(b.checkIn),
           "Check-Out": format24hDate(b.checkOut),
           "Has Extended Check-Out": isTrue(b.hasExtendedCheckout) ? "Yes" : "No",
           "Extended Check-Out": format24hDate(b.extendedCheckOut),
           "Include Meals": (b.includeMeals !== false && b.includeMeals !== 'false') ? "Yes" : "No",
-          "Stay Days": b.noOfDays || 0,
-          "Price / Day": b.perDayPrice || 0,
           "Food Orders Details": foodList.map(f => `${f.foodDesc} (${format24hDate(f.foodDateTime)}): ${f.plates} pl @ ₹${f.itemPrice} = ₹${f.foodCharge}`).join('\n'),
           "Cab Trips Details": cabList.map(c => `${c.tripName} (${format24hDate(c.dateTime)}): ₹${c.rate} ${c.remark ? `[${c.remark}]` : ''}`).join('\n'),
-          "Total Amount": b.totalAmount || 0,
-          "Initial Advance": b.initialAdv || 0,
-          "Cleared Due": b.clearedDue || 0,
-          "Balance Due": b.totalDue || 0
+          "Extra Guest Price / Day": b.ExtraperDayPrice || 0,
+          "Extra Guest Stay Days": b.extraPersonDays || 0,
+          "Extra Guest Total Price": b.custextratotal || 0,
+          "Total Cab Fare": b.custcabtotal || 0,
+          "Main Guest Price / Day": b.perDayPrice || 0,
+          "Main Guest Stay Days": b.noOfDays || 0,
+          "Main Guest Total Price": b.custmaintotal || 0,
+          "Total Extra Food & Drinks": b.custfoodtotal || 0,
+          "Grand Total": b.totalAmount || 0,
+          "Advanced": b.initialAdv || 0,
+          "Balance Due": b.totalDue || 0,
+          "Cleared Bill": b.clearedDue || 0
         };
       });
 
@@ -2902,7 +2930,7 @@ function updateDashboardCards() {
       tbody.appendChild(roomTr);
 
       if (b.extraPersons && b.extraPersons > 0 && b.extraPersonDays > 0) {
-        const extraPersonTotal = b.extraPersons * b.extraPersonDays * (b.perDayPrice || 0);
+        const extraPersonTotal = b.extraPersons * b.extraPersonDays * (b.ExtraperDayPrice || 0);
         const extraJoinedFmt = b.extraPersonJoined ? formatDateTime(b.extraPersonJoined) : '';
         const extraOutFmt = b.extraPersonOut ? formatDateTime(b.extraPersonOut) : '';
         const extraDaysCount = parseInt(b.extraPersonDays) || 0;
@@ -2915,7 +2943,7 @@ function updateDashboardCards() {
             <span class="text-[9px] text-amber-700 font-normal block">Stay: ${extraJoinedFmt} to ${extraOutFmt || 'Check-Out'}</span>
           </td>
           <td class="p-2.5 text-center">${extraDaysFormattedStr}</td>
-          <td class="p-2.5 text-right">₹${(b.perDayPrice || 0).toLocaleString('en-IN')}</td>
+          <td class="p-2.5 text-right">₹${(b.ExtraperDayPrice || 0).toLocaleString('en-IN')}</td>
           <td class="p-2.5 text-right font-semibold text-amber-900">₹${extraPersonTotal.toLocaleString('en-IN')}</td>
         `;
         tbody.appendChild(extraTr);
@@ -3405,6 +3433,7 @@ function updateDashboardCards() {
         }
 
         document.getElementById('cust-price').value = b.perDayPrice;
+        document.getElementById('cust-extra-rate').value = b.ExtraperDayPrice;
         
         const advanceElem = document.getElementById('cust-advance');
         const baseAdv = b.initialAdv || 0;
@@ -3639,6 +3668,7 @@ function updateDashboardCards() {
       }
 
       const price = parseFloat(document.getElementById('cust-price').value) || 0;
+      const Extraprice = parseFloat(document.getElementById('cust-extra-rate').value) || 0;
       const capacity = parseFloat(document.getElementById('cust-capacity').value) || 1;
 
       const extraPersons = parseInt(document.getElementById('cust-extra-persons')?.value) || 0;
@@ -3673,7 +3703,7 @@ function updateDashboardCards() {
       }
 
       const roomTotal = days * price * capacity;
-      const extraPersonTotal = extraPersons * extraPersonDays * price;
+      const extraPersonTotal = extraPersons * extraPersonDays * Extraprice;
 
       let foodTotalCharge = 0;
       document.querySelectorAll('.cust-food-charge').forEach(input => {
@@ -3702,12 +3732,25 @@ function updateDashboardCards() {
       const due = Math.max(0, total - currentAdvVal - clearBillVal);
 
       document.getElementById('cust-days').value = days;
+      document.getElementById('cust-extra-days').value = extraPersonDays;
       document.getElementById('cust-total').value = total;
       document.getElementById('cust-due').value = due;
-      
-      const extraTotalInput = document.getElementById('cust-extra-total');
-      if (extraTotalInput) extraTotalInput.value = extraPersonTotal;
-      
+
+// Calculates extra total based on extra guests, extra rate, and duration days
+const extraPersonsCount = parseFloat(document.getElementById('cust-extra-persons').value) || 0;
+const extraPersonRate = parseFloat(document.getElementById('cust-extra-rate').value) || 0;
+
+const extrapersonTotal = extraPersonsCount * extraPersonRate * extraPersonDays;
+document.getElementById('cust-extra-total').value = Math.round(extrapersonTotal);
+
+// Calculates Main total based on main guests, main rate, and duration days
+const mainPersonsCount = parseFloat(document.getElementById('cust-capacity').value) || 0;
+const mainPersonRate = parseFloat(document.getElementById('cust-price').value) || 0;
+const mainPersonDays = parseFloat(document.getElementById('cust-days').value) || 0;
+
+const mainpersonTotal = mainPersonsCount * mainPersonRate * mainPersonDays;
+document.getElementById('cust-main-total').value = Math.round(mainpersonTotal);
+
       const cabTotalInput = document.getElementById('cust-cab-total');
       if (cabTotalInput) cabTotalInput.value = cabFare;
 
@@ -3976,20 +4019,25 @@ if (foodTotalInput) foodTotalInput.value = foodTotalCharge;
         extraPersons: extraPersons,
         extraPersonJoined: extraPersonJoined,
         extraPersonOut: extraPersonOut,
-        extraPersonDays: extraPersonDays,
         checkIn: checkIn,
         checkOut: checkOut,
         hasExtendedCheckout: hasExtendedCheckout,
         extendedCheckOut: extendedCheckOut,
         includeMeals: includeMeals,
-        noOfDays: parseInt(document.getElementById('cust-days').value) || 0,
-        perDayPrice: parseFloat(document.getElementById('cust-price').value) || 0,
         foodOrders: foodOrdersList,
         cabTrips: cabTripsList,
+        ExtraperDayPrice: parseFloat(document.getElementById('cust-extra-rate').value) || 0,
+        extraPersonDays: parseInt(document.getElementById('cust-extra-days').value) || 0,
+        custextratotal: parseInt(document.getElementById('cust-extra-total').value) || 0,
+        custcabtotal: parseInt(document.getElementById('cust-cab-total').value) || 0,
+        perDayPrice: parseFloat(document.getElementById('cust-price').value) || 0,
+        noOfDays: parseInt(document.getElementById('cust-days').value) || 0,
+        custmaintotal: parseInt(document.getElementById('cust-main-total').value) || 0,
+        custfoodtotal: parseInt(document.getElementById('cust-food-total').value) || 0,
         totalAmount: totalAmt,
         initialAdv: initialAdvAmt,
-        clearedDue: clearedDueAmt,
         totalDue: Math.max(0, totalAmt - totalPaid),
+        clearedDue: clearedDueAmt,
         inactive: false
       };
 
